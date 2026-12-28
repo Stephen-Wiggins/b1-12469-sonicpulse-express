@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>SonicPulse</title>
+  </head>
+  <body>
+    <header></header>
+    <main>
+      <div id="stage">
+        <canvas id="art" width="1280" height="720" hidden></canvas>
+        <canvas
+          id="panorama"
+          width="1280"
+          height="720"
+          aria-label="双击全屏"
+        ></canvas>
+      </div>
+    </main>
+    <footer>
+      <div class="track">
+        <div id="vinyl"><i></i></div>
+        <div><strong id="song"></strong><small id="genre"></small></div>
+      </div>
+      <div class="transport">
+        <button id="prev" aria-label="上一帧" title="上一帧 ←"></button>
+        <button id="play" title="播放或暂停" aria-label="播放"></button>
+        <button id="next" aria-label="下一帧" title="下一帧 →"></button>
+      </div>
+      <time id="clock"></time>
+      <div class="wave">
+        <canvas id="envelope" width="1600" height="72"></canvas
+        ><input type="range" min="0" value="0" id="seek" aria-label="进度" />
+      </div>
+      <time id="total"></time>
+      <div class="utility">
+        <button id="reset" title="复位" aria-label="复位">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 4v6h6M4.2 10a8 8 0 1 1 .2 5" />
+          </svg>
+        </button>
+        <button id="mute" aria-label="监听" title="静音监听"></button>
+        <button id="capture" title="截帧" aria-label="截帧"></button>
+        <button id="fullscreen" title="全屏" aria-label="全屏"></button>
+        <button id="mix" aria-expanded="false" aria-controls="desk">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 7h5m4 0h11M2 17h11m4 0h5" />
+            <circle cx="9" cy="7" r="2.4" />
+            <circle cx="15" cy="17" r="2.4" /></svg
+          >调音
+        </button>
+      </div>
+      <section id="desk" hidden>
+        <div class="numbers">
+          <span><b id="bpm"></b> BPM</span><span><b id="peak"></b> Hz</span
+          ><span><b id="bars"></b> / 64 柱</span>
+          <button id="closeDesk" type="button" aria-label="关闭调音">×</button>
+        </div>
+        <div class="group">
+          <label>声部</label>
+          <div id="channels"></div>
+        </div>
+        <div class="group">
+          <label for="parameter" id="label"></label
+          ><input type="range" id="parameter" /><output id="value"></output>
+        </div>
+        <div class="group">
+          <label>场景</label>
+          <div id="modes"></div>
+        </div>
+        <div class="group">
+          <label>配色</label>
+          <div id="palette"></div>
+        </div>
+        <p id="tip"></p>
+      </section>
+    </footer>
+    <img id="muse-bg" src="/src/bg.webp" alt="" hidden />
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+name: CI Verify B1-12469 SonicPulse EXPRESS (#03458)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-12469-sonicpulse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies cleanly
+        working-directory: 03_solution
+        run: npm ci
+      - name: TypeScript typecheck & production build
+        working-directory: 03_solution
+        run: |
+          npm run typecheck
+          npm run build
+      - name: Install Playwright Chromium
+        working-directory: 03_solution
+        run: npx playwright install --with-deps chromium
+      - name: Install ffmpeg for ffprobe movie check
+        run: |
+          command -v ffprobe >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Run strict automated rubric suite
+        run: node 04_rubric/verify_rubric.mjs --strict --report 04_rubric/rubric_report.json
+      - name: Run provenance, license & uniqueness check
+        run: node 04_rubric/provenance_dedup_check.mjs --strict
+      - name: Run movie stream & audio check
+        run: node 04_rubric/check_movie.mjs
+      - name: Upload verification artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: b1-12469-sonicpulse-express-artifacts
+          path: |
+            04_rubric/screenshots/*.png
+            04_rubric/rubric_report.json
+            EXPRESS.html
+            EXPRESS.mp4

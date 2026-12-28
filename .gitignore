@@ -1,0 +1,5 @@
+node_modules/
+03_solution/dist/
+*.tsbuildinfo
+.DS_Store
+03_solution/film.mp4
